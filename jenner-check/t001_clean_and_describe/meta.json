@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_clean_and_describe",
+  "source_file": "Craigslist Used Cars Dataset/Project_Code.sas",
+  "source_blob_sha": "1dd82b6b27d9494b65f52648a8bdf85ea06a606e",
+  "source_commit": "c13794363527dd0bfb3f236c46fe1285f4dbc9c2",
+  "notes": "Sample rows replace vehicles.csv; proc import dropped in favour of a datalines step; cleaning, missing-value freq, and MEANS by paint_color steps unchanged"
+}
