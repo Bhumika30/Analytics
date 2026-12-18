@@ -1,0 +1,184 @@
+                                          Reg1: Model with price and odometer      16:23 Friday, December 18, 2026     1
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                               Dependent Variable: price                                                
+
+                                         Number of Observations Read        38
+                                         Number of Observations Used        38
+
+                                                  Analysis of Variance                        
+
+                                                       Sum of      Mean
+                          Source                 DF     Squares     Square   F Value    Pr > F
+                          ---------------  --------  ----------  ---------  --------  --------
+                          Model                   1   356433703  356433703     11.53    0.0017
+                          Error                  36  1112960165   30915560                    
+                          Corrected Total        37  1469393868                               
+
+                               Root MSE          5560.17627    R-Square            0.2426
+                               Dependent Mean   15596.21053    Adj R-Sq            0.2215
+                               Coeff Var           35.65082
+
+                                                  Parameter Estimates                      
+
+                                                  Parameter    Standard                    
+                             Variable         DF   Estimate       Error   t Value  Pr > |t|
+                             ---------  --------  ---------  ----------  --------  --------
+                             Intercept         1      20444  1688.65484     12.11    <.0001
+                             odometer          1   -0.06800     0.02003     -3.40    0.0017
+
+                                      Quadratic Polynomial using UsedCars Dataset                                      2
+                                                                                   16:23 Friday, December 18, 2026
+
+                                                The GLMSELECT Procedure
+
+
+                                                   Model Information              
+
+                                      Data Set            PROJECT.USEDCARSPROJECT5
+                                      Dependent Variable  price                   
+                                      Selection Method    None                    
+
+                                         Number of Observations Read        38
+                                         Number of Observations Used        38
+
+                                                  Constructed Effects       
+
+                                               Effect        Type  Variables
+                                           ----------  ----------  ---------
+                                           p_odometer  polynomial   odometer
+
+                                                       Dimensions          
+
+                                             Number of Effects            5
+                                             Number of Parameters         5
+
+                                                  Analysis of Variance                      
+
+                            Source                 DF  Sum of Squares  Mean Square   F Value
+                            ---------------  --------  --------------  -----------  --------
+                            Model                   4       380960779     95240195      2.89
+                            Error                  33      1088433089     32982821          
+                            Corrected Total        37      1469393868                       
+
+                                              Root MSE         5743.06720
+                                              Dependent Mean  15596.21053
+                                              R-Square             0.2593
+                                              Adj R-Sq             0.1695
+                                              AIC               702.47591
+                                              AICC              705.18559
+                                              SBC               670.66385
+
+                                                  Parameter Estimates                     
+
+                              Parameter         DF      Estimate  Standard Error   t Value
+                              ----------  --------  ------------  --------------  --------
+                              Intercept          1         21496     4262.177538      5.04
+                              odometer           1     -0.148677        0.423473     -0.35
+                              odometer^2         1   0.000002319     0.000011809      0.20
+                              odometer^3         1  -2.92029E-11     1.20652E-10     -0.24
+                              odometer^4         1  1.209579E-16    4.055734E-16      0.30
+
+
+Output Design Matrix Dataset: WORK.D_USEDCARS
+
+                                            Diagnostic plots: UsedCars Data        16:23 Friday, December 18, 2026     3
+
+                                                   The REG Procedure
+                                                   Model: Cubic_Model                                                   
+                                               Dependent Variable: price                                                
+
+                                         Number of Observations Read        38
+                                         Number of Observations Used        38
+
+                                                 Analysis of Variance                        
+
+                                                       Sum of      Mean
+                          Source                 DF     Squares    Square   F Value    Pr > F
+                          ---------------  --------  ----------  --------  --------  --------
+                          Model                   4   380960779  95240195      2.89    0.0373
+                          Error                  33  1088433089  32982821                    
+                          Lack of Fit            33  1088433089  32982821         .         .
+                          Pure Error              0           0         .                    
+                          Corrected Total        37  1469393868                              
+
+                               Root MSE          5743.06720    R-Square            0.2593
+                               Dependent Mean   15596.21053    Adj R-Sq            0.1695
+                               Coeff Var           36.82348
+
+                                                  Parameter Estimates                              
+
+                                                         Parameter     Standard                    
+                     Variable    Label             DF     Estimate        Error   t Value  Pr > |t|
+                     ----------  ----------  --------  -----------  -----------  --------  --------
+                     Intercept   Intercept          1        21496   4262.17754      5.04    <.0001
+                     odometer    odometer           1     -0.14868      0.42347     -0.35    0.7278
+                     odometer_2  odometer^2         1   0.00000232   0.00001181      0.20    0.8455
+                     odometer_3  odometer^3         1  -2.9203E-11  1.20652E-10     -0.24    0.8102
+                     odometer_4  odometer^4         1  1.20958E-16  4.05573E-16      0.30    0.7674
+
+                                        Price Model - Generate Diagnostic Plots                                        4
+                                                                                   16:23 Friday, December 18, 2026
+
+                                                   The REG Procedure
+                                                    Model: continous                                                    
+                                               Dependent Variable: price                                                
+
+                                         Number of Observations Read        38
+                                         Number of Observations Used        38
+
+                                                  Analysis of Variance                        
+
+                                                       Sum of      Mean
+                          Source                 DF     Squares     Square   F Value    Pr > F
+                          ---------------  --------  ----------  ---------  --------  --------
+                          Model                   2  1434976780  717488390    729.64    <.0001
+                          Error                  35    34417088     983345                    
+                          Corrected Total        37  1469393868                               
+
+                               Root MSE           991.63772    R-Square            0.9766
+                               Dependent Mean   15596.21053    Adj R-Sq            0.9752
+                               Coeff Var            6.35820
+
+                                                  Parameter Estimates                      
+
+                                                   Parameter   Standard                    
+                            Variable         DF     Estimate      Error   t Value  Pr > |t|
+                            ---------  --------  -----------  ---------  --------  --------
+                            Intercept         1        32003  461.00769     69.42    <.0001
+                            Age               1  -1078.49746   32.56518    -33.12    <.0001
+                            odometer          1     -0.09002    0.00363    -24.78    <.0001
+
+                                                Collinearity Diagnostics           16:23 Friday, December 18, 2026     5
+
+                                                   The REG Procedure
+                                                     Model: wSCORE                                                      
+                                               Dependent Variable: price                                                
+
+                                         Number of Observations Read        38
+                                         Number of Observations Used        38
+
+                                                  Analysis of Variance                        
+
+                                                       Sum of      Mean
+                          Source                 DF     Squares     Square   F Value    Pr > F
+                          ---------------  --------  ----------  ---------  --------  --------
+                          Model                   2  1434976780  717488390    729.64    <.0001
+                          Error                  35    34417088     983345                    
+                          Corrected Total        37  1469393868                               
+
+                               Root MSE           991.63772    R-Square            0.9766
+                               Dependent Mean   15596.21053    Adj R-Sq            0.9752
+                               Coeff Var            6.35820
+
+                                                  Parameter Estimates                            
+
+                                              Parameter   Standard                       Variance
+                       Variable         DF     Estimate      Error   t Value  Pr > |t|  Inflation
+                       ---------  --------  -----------  ---------  --------  --------  ---------
+                       Intercept         1        32003  461.00769     69.42    <.0001          0
+                       Age               1  -1078.49746   32.56518    -33.12    <.0001    1.03463
+                       odometer          1     -0.09002    0.00363    -24.78    <.0001    1.03463
+
+

@@ -1,0 +1,83 @@
+                                             Statistics for Numeric columns        16:23 Friday, December 18, 2026     1
+
+                                                  The MEANS Procedure
+
+Variable   N        Mean      Median     Std Dev  Lower Quartile  Upper Quartile  Quartile Range     Minimum     Maximum
+------------------------------------------------------------------------------------------------------------------------
+price     40    15138.75    15524.00     6624.68         9824.00        20884.00        11060.00        0.00    25896.00
+odometer  40    80007.73    69772.50    74823.19        29947.00       113096.50        83149.50     2461.00   450000.00
+------------------------------------------------------------------------------------------------------------------------
+
+                                         Count Missing values for all variables                                        2
+                                                                                   16:23 Friday, December 18, 2026
+
+                                                   The FREQ Procedure
+
+                                                paint_color    Frequency
+                                                ------------------------
+                                                Missing               3
+                                                Not Missing          37
+
+                                                fuel           Frequency
+                                                ------------------------
+                                                Not Missing          40
+
+                                               transmission    Frequency
+                                               -------------------------
+                                               Not Missing           40
+
+                                                type           Frequency
+                                                ------------------------
+                                                Not Missing          40
+
+                                                condition      Frequency
+                                                ------------------------
+                                                Not Missing          40
+
+                                                cylinders      Frequency
+                                                ------------------------
+                                                Missing              10
+                                                Not Missing          30
+
+                                               title_status    Frequency
+                                               -------------------------
+                                               Not Missing           40
+
+                                                state          Frequency
+                                                ------------------------
+                                                Not Missing          40
+
+                                                price          Frequency
+                                                ------------------------
+                                                Not Missing          40
+
+                                                odometer       Frequency
+                                                ------------------------
+                                                Not Missing          40
+
+                                                year           Frequency
+                                                ------------------------
+                                                Not Missing          40
+                                            price stats as per the car color       16:23 Friday, December 18, 2026     3
+
+                                                  The MEANS Procedure
+
+                                              Analysis Variable : price
+
+                               N
+             paint_color     Obs     N             Mean           Median          Maximum          Minimum
+             ---------------------------------------------------------------------------------------------
+             black             7     7    17237.1428571    21854.0000000    22594.0000000    10213.0000000
+
+             blue              6     6    13148.0000000    14485.0000000    19136.0000000     6134.0000000
+
+             grey              5     5    18814.6000000    24653.0000000    25896.0000000     4734.0000000
+
+             red               4     4    10850.0000000     8095.5000000    19795.0000000     7414.0000000
+
+             silver            7     7    16891.8571429    15835.0000000    23875.0000000    11494.0000000
+
+             white             6     6    15724.5000000    17165.0000000    21195.0000000     8814.0000000
+             ---------------------------------------------------------------------------------------------
+
+

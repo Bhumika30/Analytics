@@ -1,0 +1,143 @@
+
+
+      Fitted Normal Distribution for price
+
+      Parameters for Normal Distribution
+
+Parameter   Symbol    Estimate
+---------   ------    --------
+Mean        Mu        15596.21
+Std Dev     Sigma     6301.853
+
+      Goodness-of-Fit Tests for Normal Distribution
+
+Test                         Statistic   p Value             
+------------------  ----    ----------   -----------   ------
+Kolmogorov-Smirnov  D       0.09082261   Pr > D        >0.150
+Cramer-von Mises    W-Sq     0.0748765   Pr > W-Sq      0.239
+Anderson-Darling    A-Sq    0.50432767   Pr > A-Sq      0.200
+
+      Quantiles for Normal Distribution
+
+            ------Quantile------  
+ Percent     Observed    Estimated
+     1.0   4734.00000    935.90883
+     5.0   5356.00000   5230.58521
+    10.0   6755.00000   7520.06130
+    25.0  10213.00000  11345.67545
+    50.0  16145.50000  15596.21053
+    75.0  21195.00000  19846.74560
+    90.0  23875.00000  23672.35975
+    95.0  25275.00000  25961.83584
+    99.0  25896.00000  30256.51222
+
+
+
+
+      Fitted Normal Distribution for logPrice
+
+      Parameters for Normal Distribution
+
+Parameter   Symbol    Estimate
+---------   ------    --------
+Mean        Mu        9.557284
+Std Dev     Sigma     0.474573
+
+      Goodness-of-Fit Tests for Normal Distribution
+
+Test                         Statistic   p Value             
+------------------  ----    ----------   -----------   ------
+Kolmogorov-Smirnov  D       0.12495519   Pr > D         0.137
+Cramer-von Mises    W-Sq    0.15709299   Pr > W-Sq      0.020
+Anderson-Darling    A-Sq    0.94823257   Pr > A-Sq      0.016
+
+      Quantiles for Normal Distribution
+
+            ------Quantile------  
+ Percent     Observed    Estimated
+     1.0      8.46253      8.45326
+     5.0      8.58597      8.77668
+    10.0      8.81804      8.94909
+    25.0      9.23142      9.23719
+    50.0      9.68921      9.55728
+    75.0      9.96152      9.87738
+    90.0     10.08059     10.16547
+    95.0     10.13757     10.33789
+    99.0     10.16184     10.66131
+
+
+
+
+      Fitted Normal Distribution for odometer
+
+      Parameters for Normal Distribution
+
+Parameter   Symbol    Estimate
+---------   ------    --------
+Mean        Mu        71281.95
+Std Dev     Sigma     45642.19
+
+      Goodness-of-Fit Tests for Normal Distribution
+
+Test                         Statistic   p Value             
+------------------  ----    ----------   -----------   ------
+Kolmogorov-Smirnov  D       0.10791808   Pr > D        >0.150
+Cramer-von Mises    W-Sq    0.09316443   Pr > W-Sq      0.137
+Anderson-Darling    A-Sq    0.66605314   Pr > A-Sq      0.080
+
+      Quantiles for Normal Distribution
+
+            ------Quantile------  
+ Percent     Observed    Estimated
+     1.0   2461.00000 -34897.66189
+     5.0   2922.00000  -3792.77269
+    10.0  10380.00000  12789.12865
+    25.0  26218.00000  40496.75874
+    50.0  69772.50000  71281.94737
+    75.0  112866.00000 102067.13600
+    90.0  136623.00000 129774.76609
+    95.0  144542.00000 146356.66742
+    99.0  145003.00000 177461.55663
+
+                                   Frequency distribution for paint_color of the car                                   2
+                                                                                   16:24 Friday, December 18, 2026
+
+
+Freq of paint_color
+
+paint_color                                                  Freq        Cum.     Percent        Cum.
+                                                                         Freq                 Percent
+      black  ****************************************           7           7       18.42       18.42
+     silver  ****************************************           7          14       18.42       36.84
+       grey  *****************************                      5          19       13.16       50.00
+       blue  **********************************                 6          25       15.79       65.79
+      white  **********************************                 6          31       15.79       81.58
+    unknown  *****************                                  3          34        7.89       89.47
+        red  ***********************                            4          38       10.53      100.00
+
+
+                                               Frequency Analysis - Fuel           16:24 Friday, December 18, 2026     3
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                              fuel      Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              diesel          14       36.84            14        36.84
+                              gas             12       31.58            26        68.42
+                              hybrid          12       31.58            38       100.00
+                                               Frequency Analysis - Color          16:24 Friday, December 18, 2026     4
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                            paint_color    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            black                 7       18.42             7        18.42
+                            blue                  6       15.79            13        34.21
+                            grey                  5       13.16            18        47.37
+                            red                   4       10.53            22        57.89
+                            silver                7       18.42            29        76.32
+                            unknown               3        7.89            32        84.21
+                            white                 6       15.79            38       100.00
+

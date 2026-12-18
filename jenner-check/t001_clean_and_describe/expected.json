@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-18T16:24:19Z",
+  "_captured_run_id": "r_0a32e11fe2ac4fd386954947526bd075",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set PROJECT.USEDCARSPROJECT5 has 38 observations and 14 variables.",
+    "NOTE: PROCEDURE FREQ used"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

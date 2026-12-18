@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-18T16:24:19Z",
+  "_captured_run_id": "r_0be8659c256c42dcb469e8528f7f7527",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.D_USEDCARS has 38 observations and 6 variables.",
+    "NOTE: PROCEDURE GLMSELECT used"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,76 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Sample rows standing in for the cleaned UsedCarsProject5 table (vehicles.csv is not in the repo) */
+4          libname project '.';
+NOTE: Libref PROJECT was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_26e4253dcdb54c1d954c5e3ccd1d88ec
+5          title;
+6
+7          data project.UsedCarsProject5;
+8          	length paint_color fuel type $12;
+9          	input price odometer year paint_color $ fuel $ type $;
+10         	Age=2020 - Year;
+11         	logPrice = log(price);
+12         	logAge = log(Age);
+13         	datalines;
+52         ;
+53         run;
+
+NOTE: The data set PROJECT.USEDCARSPROJECT5 has 38 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+54
+55         ods graphics / imagemap=on;
+NOTE: ODS Graphics is ON (format=SVG).
+56
+57         proc univariate data=project.UsedCarsProject5 normal noprint;
+58         	var price logPrice odometer;
+59         	histogram price logPrice odometer / normal kernel;
+60         	inset n mean std / position = ne;
+61         	probplot logPrice;
+62         	title "Distribution Analysis - Continous Variables";
+63         run;
+NOTE: There were 38 observations read from the data set PROJECT.USEDCARSPROJECT5.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.36 seconds
+      cpu time            0.35 seconds
+      
+
+64
+65            proc chart data=project.UsedCarsProject5;
+66            hbar paint_color;
+67            title 'Frequency distribution for paint_color of the car';
+68         run;
+NOTE: There were 38 observations read from the data set PROJECT.USEDCARSPROJECT5.
+NOTE: PROCEDURE CHART used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+69
+70         proc freq data=project.UsedCarsProject5;
+71         	tables fuel  / plots= freqplot(twoway=stacked orient=horizontal);
+72         	title "Frequency Analysis - Fuel";
+73         run;
+NOTE: There were 38 observations read from the data set PROJECT.USEDCARSPROJECT5.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+74         proc freq data=project.UsedCarsProject5;
+75         	tables paint_color  / plots= freqplot(twoway=stacked orient=horizontal);
+76         	title "Frequency Analysis - Color";
+77         run;
+NOTE: There were 38 observations read from the data set PROJECT.USEDCARSPROJECT5.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+

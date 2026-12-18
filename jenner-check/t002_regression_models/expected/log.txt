@@ -1,0 +1,88 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Sample rows standing in for the cleaned UsedCarsProject5 table (vehicles.csv is not in the repo) */
+4          libname project '.';
+NOTE: Libref PROJECT was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_0be8659c256c42dcb469e8528f7f7527
+5          title;
+6
+7          data project.UsedCarsProject5;
+8          	input price odometer Age;
+9          	datalines;
+48         ;
+49         run;
+
+NOTE: The data set PROJECT.USEDCARSPROJECT5 has 38 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+50
+51         *Regression: price v/s Odometer;
+52
+53         ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+54         proc reg data=project.UsedCarsProject5;
+55         	model price = odometer;
+56         	title "Reg1: Model with price and odometer";
+57         	run;
+58         quit;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+59
+60         	* Use 4th-degree polynomial as the highest-degree model;
+61
+62         proc glmselect data=project.UsedCarsProject5 outdesign=d_usedCars;
+63         	effect p_odometer=polynomial(odometer / degree = 4);
+64         	FourDegrees_GLM: model price = p_odometer / selection = none;
+65         	title "Quadratic Polynomial using UsedCars Dataset";
+66         run;
+NOTE: The data set WORK.D_USEDCARS has 38 observations and 6 variables.
+NOTE: PROCEDURE GLMSELECT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+67
+68         proc reg data=d_usedCars plots (unpack) = (diagnostics (stats=none));
+69         	Cubic_Model: model price = &_GLSMOD / lackfit;
+70         	title "Diagnostic plots: UsedCars Data";
+71         run;
+72
+73         %let interval=Age odometer;
+74
+75         ods graphics on;
+76         proc reg data=project.UsedCarsProject5;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: ODS Graphics is ON (format=SVG).
+77         	continous: model price = &interval;
+78         	title "Price Model - Generate Diagnostic Plots";
+79         run;
+80         quit;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+81
+82         proc reg data=project.UsedCarsProject5;
+83            wSCORE: model price = &interval / vif;
+84            title 'Collinearity Diagnostics';
+85         run;
+86         quit;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+

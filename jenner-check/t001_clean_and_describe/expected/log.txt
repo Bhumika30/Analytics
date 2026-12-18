@@ -1,0 +1,146 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Sample rows standing in for vehicles.csv (the full Craigslist extract is not in the repo) */
+4          libname project '.';
+NOTE: Libref PROJECT was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_0a32e11fe2ac4fd386954947526bd075
+5          title;
+6
+7          data project.UsedCarsProject;
+8          	length paint_color fuel transmission type condition cylinders title_status state $12 url region_url image_url $20;
+9          	input price odometer year paint_color $ fuel $ transmission $ type $ condition $ cylinders $ title_status $ state $;
+10         	url='http://x'; region_url='http://r'; image_url='http://i'; lat=32.5; long=-96.7; id=_n_; vin='V'; description='d'; county=.; size='';
+11         	datalines;
+52         ;
+53         run;
+
+NOTE: The data set PROJECT.USEDCARSPROJECT has 40 observations and 21 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+54
+55         	* Check the price and odometer columns;
+56
+57         proc means data=project.UsedCarsProject
+58         	maxdec=2 fw=10 printalltypes
+59         	n mean median std q1 q3 QRANGE min max;
+60         	VAR price odometer;
+61         	title 'Statistics for Numeric columns';
+62         RUN;
+NOTE: There were 40 observations read from the data set PROJECT.USEDCARSPROJECT.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+63         	* Drop the columns with all unique values in each record and most of missing records;
+64         data project.UsedCarsProject1;
+65         	set project.UsedCarsProject
+66         	(drop =  url: region_url: image_url lat long vin id description county size );  /* ":" is the wild character */
+67         run;
+
+NOTE: There were 40 observations read from the data set PROJECT.USEDCARSPROJECT.
+NOTE: The data set PROJECT.USEDCARSPROJECT1 has 40 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+68
+69         	* Checking the count of missing values;
+70         proc format;
+71          value $missfmt ' '='Missing' other='Not Missing';
+72          value  missfmt  . ='Missing' other='Not Missing';
+73         run;
+NOTE: Format $MISSFMT has been output.
+NOTE: Format MISSFMT has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+74
+75         proc freq data=project.UsedCarsProject1;
+76         	format _CHAR_ $missfmt.; /* apply format for the duration of this PROC */
+77         	tables _CHAR_ / missing missprint nocum nopercent;
+78         	format _NUMERIC_ missfmt.;
+79         	tables _NUMERIC_ / missing missprint nocum nopercent;
+80         	title 'Count Missing values for all variables';
+81         run;
+NOTE: There were 40 observations read from the data set PROJECT.USEDCARSPROJECT1.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+82
+83         	* Delete extreme observations and create a log price variable;
+84         data project.UsedCarsProject2;
+85         	set project.UsedCarsProject1(where=(price between 1 and 50000));
+86         run;
+
+NOTE: There were 39 observations read from the data set PROJECT.USEDCARSPROJECT1.
+      WHERE (price>=1 and price<=50000);
+NOTE: The data set PROJECT.USEDCARSPROJECT2 has 39 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+87
+88         data project.UsedCarsProject3;
+89         	set project.UsedCarsProject2(where=(odometer between 0 and 400000));
+90         	logPrice = log(price);
+91         run;
+
+NOTE: There were 38 observations read from the data set PROJECT.USEDCARSPROJECT2.
+      WHERE (odometer>=0 and odometer<=400000);
+NOTE: The data set PROJECT.USEDCARSPROJECT3 has 38 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+92
+93         data project.UsedCarsProject4;
+94         	set project.UsedCarsProject3;
+95         	Age=2020 - Year;
+96         run;
+
+NOTE: There were 38 observations read from the data set PROJECT.USEDCARSPROJECT3.
+NOTE: The data set PROJECT.USEDCARSPROJECT4 has 38 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+97
+98         proc means data=project.UsedCarsProject4 n mean median max min ;
+99         	class paint_color;
+100        	var price;
+101        	title 'price stats as per the car color';
+102        run;
+NOTE: There were 38 observations read from the data set PROJECT.USEDCARSPROJECT4.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+103        data project.UsedCarsProject5;
+104        	set project.UsedCarsProject4(where=(age between 0 and 35));
+105        	logAge = log(Age);
+106        run;
+
+NOTE: There were 38 observations read from the data set PROJECT.USEDCARSPROJECT4.
+      WHERE (age>=0 and age<=35);
+NOTE: The data set PROJECT.USEDCARSPROJECT5 has 38 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
